@@ -30,15 +30,24 @@ find ip
 docker inspect --format='{{range $p, $conf := .NetworkSettings.Ports}}{{$ipport := (index $conf 0)}}{{$ipport.HostIp}}:{{$ipport.HostPort}} {{end}}' $(docker ps --filter label=user=$USER --filter name=$USER-omlbotlookup -q)
 ```
 
-ssh tunnel (note: runs in foreground)
-```
-ssh -L 8746:129.217.31.62:8746 sfbclust
-```
-
 ssh config `~/.ssh/config`
 
 ```
 Host sfbclust
         HostName gwkilab.cs.tu-dortmund.de
         User [[USERNAME]]
+```
+
+ssh tunnel (note: runs in foreground)
+
+```
+ssh -L 8746:129.217.31.62:8746 sfbclust
+```
+
+ssh tunnel in background
+
+```
+ssh -M -S omllookup-socket -fnNT -L 8746:129.217.31.62:8746 sfbclust 
+ssh -S omllookup-socket -O check sfbclust
+ssh -S omllookup-socket -O exit sfbclust
 ```
